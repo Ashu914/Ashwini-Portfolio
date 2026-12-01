@@ -47,7 +47,7 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
           >
             {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
           </button>
-          <a className="button button-small" href="/resume.pdf" download>
+          <a className="button button-small" href="/Ashwini_Hongekar_Resume.pdf" download>
             <Download size={15} /> <span>Resume</span>
           </a>
           <button

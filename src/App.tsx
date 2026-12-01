@@ -327,8 +327,8 @@ function App() {
               </p>
 
               <div className="hero-cta">
-                <a className="button" href={`${import.meta.env.BASE_URL}resume.pdf`} download>
-                  <Download size={17} /> Download Resume
+                <a className="button" href={`${import.meta.env.BASE_URL}Ashwini_Hongekar_Resume.pdf`}
+                  download="Ashwini_Hongekar_Resume.pdf"><Download size={17} /> Download Resume
                 </a>
 
                 <a className="button button-outline" href="#contact">
@@ -353,7 +353,8 @@ function App() {
                 </a>
 
                 <span className="location-chip">
-                  <MapPin size={14} /> Belagavi, India
+                  <MapPin size={14} /> H No 1285 ,Laxmi plot, Santibastawad ,
+Belgaum, Karnataka, India
                 </span>
               </div>
             </motion.div>
@@ -485,7 +486,8 @@ function App() {
                 <div className="fact-row"><span>Company</span><strong>Creintors Automation Solutions Pvt. Ltd.</strong></div>
                 <div className="fact-row"><span>Joined</span><strong>November 2023</strong></div>
                 <div className="fact-row"><span>Education</span><strong>BCA</strong></div>
-                <div className="fact-row"><span>Location</span><strong>Belagavi, Karnataka, India</strong></div>
+                <div className="fact-row"><span>Location</span><strong>H No 1285 ,Laxmi plot, Santibastawad ,
+Belgaum, Karnataka, India</strong></div>
                 <div className="fact-row"><span>Looking for</span><strong>Software developer roles</strong></div>
               </article>
             </div>
@@ -775,7 +777,8 @@ function App() {
               </div>
 
               <div className="contact-details">
-                <span><MapPin size={16} /> Belagavi, Karnataka, India</span>
+                <span><MapPin size={16} /> H No 1285 ,Laxmi plot, Santibastawad ,
+Belgaum, Karnataka, India</span>
                 <span><Globe2 size={16} /> Open to remote opportunities</span>
               </div>
 
