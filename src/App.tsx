@@ -14,21 +14,30 @@ import Tools from "./components/Tools";
 type Theme = "dark" | "light";
 
 const roles = [
-  "Junior Software Developer",
+  ".NET Full Stack Developer",
   "ASP.NET MVC 5 Developer",
+  "C# Backend Developer",
   "SQL Server Developer",
 ];
+
 
 const skills = [
   { name: "C#", group: "Backend", icon: "C#" },
   { name: "ASP.NET MVC 5", group: "Backend", icon: ".NET" },
+  { name: "ASP.NET Web API", group: "Backend", icon: "API", status: "Basic" },
+  { name: "ASP.NET Core", group: "Backend", icon: ".NET", status: "Learning" },
+  { name: "Entity Framework", group: "Backend", icon: "EF" },
   { name: "SQL Server", group: "Database", icon: "SQL" },
   { name: "MySQL", group: "Database", icon: "MY" },
   { name: "Java", group: "Programming", icon: "J" },
   { name: "HTML", group: "Frontend", icon: "5" },
   { name: "CSS", group: "Frontend", icon: "3" },
   { name: "JavaScript", group: "Frontend", icon: "JS" },
+  { name: "jQuery", group: "Frontend", icon: "JQ" },
   { name: "React", group: "Frontend", icon: "R", status: "Learning" },
+  { name: "Git & GitHub", group: "Tools", icon: "Git" },
+  { name: "IIS", group: "Deployment", icon: "IIS" },
+  { name: "Plesk", group: "Deployment", icon: "P" },
   { name: "Python", group: "Programming", icon: "Py" },
 ];
 
@@ -99,25 +108,47 @@ const education = [
   { level: "BCA", course: "Bachelor of Computer Applications", institute: "Gogte  College Of Commerce", detail: "2023" },
 ];
 
+
 const experience = {
   role: "Junior Software Developer",
   company: "Creintors Automation Solutions Pvt. Ltd.",
   period: "November 2023 – Present",
+
   description:
-    "Developing and maintaining business and industrial software applications using C#, ASP.NET MVC 5, Java, and SQL Server. Working on application development, database operations, debugging, and feature enhancements.",
+    "Developing and maintaining business and industrial software applications using C#, ASP.NET MVC 5, SQL Server and Entity Framework. Involved in the complete application development lifecycle, including requirement understanding, development, code reviews, performance optimization, debugging, testing, deployment and production support.",
+
+  responsibilities: [
+    "Developing and maintaining business and industrial web applications.",
+    "Performing code reviews to improve code quality, readability and maintainability.",
+    "Optimizing application performance and SQL queries.",
+    "Writing and maintaining SQL queries, joins and stored procedures.",
+    "Debugging application issues and implementing solutions.",
+    "Performing application testing to ensure functionality and reliability.",
+    "Communicating directly with customers to understand requirements and discuss technical issues.",
+    "Deploying and hosting web applications using IIS and Plesk.",
+    "Supporting production issue investigation and resolution in coordination with the team.",
+    "Maintaining existing applications and implementing new features."
+  ],
+
   technologies: [
     "C#",
     "ASP.NET MVC 5",
-    "Java",
-    "My SQL",
+    "Entity Framework",
     "SQL Server",
+    "MySQL",
+    "Java",
     "JavaScript",
     "jQuery",
     "Windows Services",
     "Windows Task Scheduler",
     "Windows PowerShell",
+    "IIS",
+    "Plesk",
+    "Git",
+    "GitHub"
   ],
 };
+
 
 function App() {
   const [theme, setTheme] = useState<Theme>(() => {
@@ -320,9 +351,11 @@ function App() {
               </motion.h2>
 
               <p className="hero-description">
-                Junior Software Developer at Creintors Automation Solutions Pvt. Ltd.,
-                developing practical business applications using ASP.NET MVC 5,
-                C# and SQL Server. I enjoy turning real-world requirements into
+                .NET Full Stack Developer with 3 years of experience at
+                Creintors Automation Solutions Pvt. Ltd., developing business
+                and industrial applications using C#, ASP.NET MVC 5, SQL Server,
+                HTML, CSS, JavaScript and jQuery. I work across frontend and
+                backend development to turn real-world requirements into
                 reliable software.
               </p>
 
@@ -372,7 +405,7 @@ Belgaum, Karnataka, India
               <div className="hero-profile-frame">
                 <img
                   src={profilePhoto}
-                  alt="Ashwini D. Hongekar - Junior Software Developer"
+                 alt="Ashwini D. Hongekar - .NET Full Stack Developer"
                 />
                 <span className="profile-status">
                   <span className="online-dot" />
@@ -482,7 +515,8 @@ Belgaum, Karnataka, India
                   <h3>Quick Details</h3>
                 </div>
 
-                <div className="fact-row"><span>Current role</span><strong>Junior Software Developer</strong></div>
+                <div className="fact-row"><span>Professional headline</span><strong>.NET Full Stack Developer</strong></div>
+                <div className="fact-row"><span>Current company designation</span><strong>Junior Software Developer</strong></div>
                 <div className="fact-row"><span>Company</span><strong>Creintors Automation Solutions Pvt. Ltd.</strong></div>
                 <div className="fact-row"><span>Joined</span><strong>November 2023</strong></div>
                 <div className="fact-row"><span>Education</span><strong>BCA</strong></div>
@@ -559,7 +593,18 @@ Belgaum, Karnataka, India</strong></div>
                 <p className="experience-description">
                   {experience.description}
                 </p>
+                <div className="experience-responsibilities">
+                  <h4>Key Responsibilities</h4>
 
+                  <div className="contribution-list">
+                    {experience.responsibilities.map((item, index) => (
+                      <span key={index}>
+                        <CheckCircle2 size={16} />
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
                 <div className="contribution-list">
                   <span><CheckCircle2 size={16} /> Warehouse Management System (WMS)</span>
                   <span><CheckCircle2 size={16} /> Enterprise Resource Planning (ERP)</span>
