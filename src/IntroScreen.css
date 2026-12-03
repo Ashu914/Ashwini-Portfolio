@@ -1,0 +1,489 @@
+
+/* =====================================
+   INTRO SCREEN
+===================================== */
+
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 20px;
+  overflow: hidden;
+  isolation: isolate;
+  color: #f3f6ff;
+  background: #070b19;
+}
+
+/* Background effects */
+
+.intro-glow {
+  position: absolute;
+  z-index: 0;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.intro-glow-one {
+  top: -160px;
+  left: -100px;
+  background: #168bff;
+}
+
+.intro-glow-two {
+  right: -120px;
+  bottom: -170px;
+  background: #8045ff;
+}
+
+.intro-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.12;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(100, 150, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100, 150, 255, 0.12) 1px, transparent 1px);
+  background-size: 45px 45px;
+  mask-image: radial-gradient(ellipse at center, black, transparent 75%);
+}
+
+/* Main content */
+
+.intro-content {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* Welcome label */
+
+.intro-welcome {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: #8fa6ca;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.welcome-line {
+  width: 30px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #42c7ff);
+}
+
+.welcome-line:last-child {
+  transform: rotate(180deg);
+}
+
+/* =====================================
+   PROFILE PHOTO
+===================================== */
+
+.intro-photo-area {
+  position: relative;
+  width: 350px;
+  height: 285px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+/* Static photo frame - no orbit animation */
+
+.intro-photo-ring {
+  position: relative;
+  z-index: 2;
+  width: 220px;
+  height: 220px;
+  padding: 6px;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #42c7ff,
+    #8055ff,
+    #42c7ff
+  );
+
+  box-shadow:
+    0 0 25px rgba(66, 199, 255, 0.4),
+    0 0 50px rgba(128, 85, 255, 0.25);
+}
+
+.intro-photo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid #080d1d;
+}
+
+/* =====================================
+   FLOATING TECHNOLOGY CARDS
+===================================== */
+
+.floating-tech {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-width: 95px;
+  padding: 11px 14px;
+
+  border: 1px solid rgba(100, 180, 255, 0.25);
+  border-radius: 12px;
+
+  background: rgba(12, 22, 44, 0.92);
+  backdrop-filter: blur(12px);
+
+  color: #eaf4ff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.25),
+    0 0 15px rgba(66, 199, 255, 0.08);
+}
+
+.floating-tech svg {
+  flex-shrink: 0;
+}
+
+/* Individual technology colors */
+
+.tech-dotnet {
+  top: 20px;
+  left: -5px;
+  color: #42c7ff;
+  border-color: rgba(66, 199, 255, 0.4);
+}
+
+.tech-csharp {
+  top: 35px;
+  right: -5px;
+  color: #bd8aff;
+  border-color: rgba(189, 138, 255, 0.4);
+}
+
+.tech-sql {
+  bottom: 30px;
+  left: -5px;
+  color: #52d6c5;
+  border-color: rgba(82, 214, 197, 0.4);
+}
+
+.tech-react {
+  bottom: 25px;
+  right: -5px;
+  color: #61dafb;
+  border-color: rgba(97, 218, 251, 0.4);
+}
+
+.tech-mvc {
+  top: 50%;
+  right: -45px;
+  color: #ffbd69;
+  border-color: rgba(255, 189, 105, 0.4);
+}
+
+/* Decorative sparks */
+
+.intro-spark {
+  position: absolute;
+  z-index: 3;
+  color: #42c7ff;
+  font-size: 20px;
+  text-shadow: 0 0 12px #42c7ff;
+  pointer-events: none;
+}
+
+.spark-one {
+  top: 12px;
+  right: 65px;
+}
+
+.spark-two {
+  bottom: 20px;
+  left: 55px;
+  color: #bd8aff;
+}
+
+/* =====================================
+   NAME AND ROLE
+===================================== */
+
+.intro-heading {
+  margin-top: 0;
+}
+
+.intro-hello {
+  margin: 0 0 8px;
+  color: #9baaca;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 5px;
+}
+
+.intro-name {
+  margin: 0;
+  color: #ffffff;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(27px, 5vw, 47px);
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1.2;
+  text-shadow: 0 0 25px rgba(66, 199, 255, 0.12);
+}
+
+.intro-name span {
+  color: #42c7ff;
+}
+
+.intro-role {
+  margin: 12px 0 0;
+  color: #42c7ff;
+  font-size: clamp(13px, 2.5vw, 18px);
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+/* Technology tags */
+
+.intro-tech {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  color: #b4c2dc;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.intro-tech i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #8055ff;
+  box-shadow: 0 0 8px #8055ff;
+}
+
+/* =====================================
+   LOADING SECTION
+===================================== */
+
+.intro-loading-section {
+  width: min(340px, 85%);
+  margin-top: 25px;
+}
+
+.intro-loading-text {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 11px;
+  color: #a7b5d0;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.intro-loading-status {
+  color: #42c7ff;
+}
+
+.intro-progress {
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.intro-progress-bar {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  transform-origin: left;
+  background: linear-gradient(
+    90deg,
+    #42c7ff,
+    #8055ff,
+    #d15cff
+  );
+  box-shadow: 0 0 12px rgba(66, 199, 255, 0.7);
+}
+
+.intro-footer {
+  margin-top: 17px;
+  color: #7e8da9;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+}
+
+.intro-footer span {
+  color: #8055ff;
+  padding: 0 4px;
+}
+
+.intro-footer .intro-footer-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 7px;
+  padding: 0;
+  border-radius: 50%;
+  background: #42c7ff;
+  box-shadow: 0 0 10px #42c7ff;
+}
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 520px) {
+  .intro-screen {
+    padding: 12px;
+  }
+
+  .intro-content {
+    transform: scale(0.9);
+  }
+
+  .intro-welcome {
+    font-size: 8px;
+    letter-spacing: 2.5px;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .welcome-line {
+    width: 18px;
+  }
+
+  .intro-photo-area {
+    width: 300px;
+    height: 250px;
+    margin-bottom: 5px;
+  }
+
+  .intro-photo-ring {
+    width: 185px;
+    height: 185px;
+  }
+
+  .floating-tech {
+    min-width: 78px;
+    padding: 8px 10px;
+    gap: 5px;
+    font-size: 10px;
+    border-radius: 9px;
+  }
+
+  .floating-tech svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .tech-dotnet {
+    top: 15px;
+    left: 0;
+  }
+
+  .tech-csharp {
+    top: 20px;
+    right: 0;
+  }
+
+  .tech-sql {
+    bottom: 20px;
+    left: 0;
+  }
+
+  .tech-react {
+    bottom: 15px;
+    right: 0;
+  }
+
+  .tech-mvc {
+    top: 50%;
+    right: -5px;
+  }
+
+  .intro-name {
+    font-size: clamp(24px, 7vw, 34px);
+    letter-spacing: 0;
+  }
+
+  .intro-role {
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+
+  .intro-tech {
+    gap: 8px;
+    font-size: 9px;
+    max-width: 320px;
+    margin-top: 16px;
+  }
+
+  .intro-loading-section {
+    margin-top: 20px;
+  }
+
+  .intro-loading-text {
+    font-size: 8px;
+  }
+}
+
+/* Smaller mobile screens */
+
+@media (max-width: 360px) {
+  .intro-content {
+    transform: scale(0.82);
+  }
+
+  .intro-photo-area {
+    width: 280px;
+  }
+
+  .intro-name {
+    font-size: 25px;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-tech {
+    animation: none !important;
+  }
+}

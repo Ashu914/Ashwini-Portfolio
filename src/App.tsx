@@ -1,4 +1,5 @@
 
+import IntroScreen from "./IntroScreen";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import profilePhoto from "./assets/profile-photo.jpeg";
@@ -151,6 +152,7 @@ const experience = {
 
 
 function App() {
+  const [showIntro, setShowIntro] = useState(true);
   const [theme, setTheme] = useState<Theme>(() => {
     const saved = localStorage.getItem("portfolio-theme");
     return saved === "light" ? "light" : "dark";
@@ -291,6 +293,9 @@ function App() {
 
   return (
     <div className="app-shell">
+      {showIntro && (
+        <IntroScreen onComplete={() => setShowIntro(false)} />
+      )}
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
 
       <main>
